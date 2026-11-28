@@ -68,5 +68,12 @@ Notlar şu dosyada saklanır:
 
 ## Geliştirici
 
-- **Ad Soyad:** _Adınız Soyadınız_
-- **Öğrenci No:** _Öğrenci numaranız_
+- **Ad Soyad:** _Cena İsmail_
+- **Öğrenci No:** _250541615_
+
+## Geliştirme sürecine dair not
+
+Bu projenin geliştirilmesinde yapay zekâ asistanı (Claude) kullanılmıştır.
+Asistan; adım adım yönlendirme, kod örnekleri ve hata ayıklama konusunda yardımcı oldu.
+Proje kurulumu, test, ekran görüntüleri ve GitHub süreci öğrenci tarafından yürütülmüştür;
+kodun tamamı incelenmiş ve açıklanabilir durumdadır.
