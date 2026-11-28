@@ -61,7 +61,7 @@ namespace NotepadApp
             IEnumerable<Not> sonuc = _notlar;
 
             if (!string.IsNullOrWhiteSpace(kategori) && kategori != TumKategoriler)
-                sonuc = sonuc.Where(n => n.Kategori == kategori);
+                sonuc = sonuc.Where(n => string.Equals(n.Kategori, kategori, StringComparison.CurrentCultureIgnoreCase));
 
             if (!string.IsNullOrWhiteSpace(metin))
                 sonuc = sonuc.Where(n =>
@@ -76,13 +76,20 @@ namespace NotepadApp
         {
             return VarsayilanKategoriler
                 .Concat(_notlar.Select(n => n.Kategori))
-                .Distinct()
+                .Distinct(StringComparer.CurrentCultureIgnoreCase) // "okul" ile "Okul" aynı sayılır
                 .ToList();
         }
 
-        private static string KategoriDuzelt(string kategori)
+        // Boşsa "Genel" yapar; büyük/küçük harf farkıyla zaten varsa mevcut yazımı kullanır
+        private string KategoriDuzelt(string kategori)
         {
-            return string.IsNullOrWhiteSpace(kategori) ? "Genel" : kategori.Trim();
+            if (string.IsNullOrWhiteSpace(kategori))
+                return "Genel";
+
+            kategori = kategori.Trim();
+            string? mevcut = Kategoriler().FirstOrDefault(k =>
+                string.Equals(k, kategori, StringComparison.CurrentCultureIgnoreCase));
+            return mevcut ?? kategori;
         }
 
         // ---------- Dosya işlemleri ----------
