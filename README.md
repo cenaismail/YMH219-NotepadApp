@@ -68,5 +68,5 @@ Notlar şu dosyada saklanır:
 
 ## Geliştirici
 
-- **Ad Soyad:** _Cena İsmail_
-- **Öğrenci No:** _250541615_
+- **Ad Soyad:** _Adınız Soyadınız_
+- **Öğrenci No:** _Öğrenci numaranız_
